@@ -16,7 +16,7 @@
 
 terraform {
   backend "gcs" {
-    bucket = "UPDATE_PROJECTS_BACKEND"
-    prefix = "terraform/projects/business_unit_1/shared"
+    bucket = "bkt-spos-prj-b-seed-tfstate"
+    prefix = "terraform/projects/spossolutions/shared"
   }
 }
