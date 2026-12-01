@@ -27,7 +27,7 @@ variable "billing_account" {
 variable "default_region" {
   description = "Default region to create resources where applicable."
   type        = string
-  default     = "us-central1"
+  default     = "northamerica-northeast1"
 }
 
 variable "parent_folder" {
