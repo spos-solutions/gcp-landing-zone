@@ -22,11 +22,7 @@ locals {
     "roles/resourcemanager.projectIamAdmin",
     "roles/iam.serviceAccountUser",
   ]
-  environments = merge ({
-    "development" : "d",
-    "nonproduction" : "n",
-    "production" : "p"
-  },
+  environments = merge ({},
     try(local.management_enabled,false) ? { "management" : "m" } : {},
     try(local.identity_enabled, false)  ? { "identity" : "i" } : {}
   )

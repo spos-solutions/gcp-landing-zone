@@ -29,10 +29,6 @@ output "env_secrets_project_id" {
   value       = module.env_secrets.project_id
 }
 
-output "env_kms_project_id" {
-  description = "Project for environment Cloud Key Management Service (KMS)."
-  value       = module.env_kms.project_id
-}
 
 
 output "assured_workload_id" {

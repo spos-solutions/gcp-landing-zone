@@ -19,34 +19,3 @@
   Project for Environment KMS
 *****************************************/
 
-module "env_kms" {
-  source  = "terraform-google-modules/project-factory/google"
-  version = "~> 14.0"
-
-  random_project_id           = false
-  # random_project_id_length    = 4
-  default_service_account     = "deprivilege"
-  name                        = "${local.project_prefix}-${var.environment_code}-kms"
-  org_id                      = local.org_id
-  billing_account             = local.billing_account
-  folder_id                   = google_folder.env.id
-  disable_services_on_destroy = false
-  auto_create_network         = true
-  depends_on                  = [time_sleep.wait_60_seconds]
-  activate_apis               = var.enable_billing ? ["logging.googleapis.com", "cloudkms.googleapis.com", "billingbudgets.googleapis.com"] : ["logging.googleapis.com"]
-
-  labels = {
-    environment       = var.env
-    application_name  = "env-kms"
-    billing_code      = "1234"
-    primary_contact   = "example1"
-    secondary_contact = "example2"
-    business_code     = "shared"
-    env_code          = var.environment_code
-    vpc               = "none"
-  }
-  budget_alert_pubsub_topic   = var.project_budget.kms_alert_pubsub_topic
-  budget_alert_spent_percents = var.project_budget.kms_alert_spent_percents
-  budget_amount               = var.enable_billing ? var.project_budget.kms_budget_amount : null
-  budget_alert_spend_basis    = var.project_budget.kms_budget_alert_spend_basis
-}
