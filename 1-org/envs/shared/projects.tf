@@ -93,39 +93,6 @@ module "org_billing_logs" {
 }
 
 /******************************************
-  Project for Org-wide KMS
-*****************************************/
-
-module "org_kms" {
-  source  = "terraform-google-modules/project-factory/google"
-  version = "~> 14.0"
-
-  name                     = "${local.project_prefix}-c-kms"
-  project_id               = "${local.project_prefix}-c-kms"
-  default_service_account  = "deprivilege"
-  org_id                   = local.org_id
-  billing_account          = local.secondary_billing_account
-  folder_id                = google_folder.common.id
-  activate_apis            = ["logging.googleapis.com", "cloudkms.googleapis.com", "billingbudgets.googleapis.com"]
-
-  labels = {
-    environment       = "common"
-    application_name  = "org-kms"
-    billing_code      = "1234"
-    primary_contact   = "example1"
-    secondary_contact = "example2"
-    business_code     = "shared"
-    env_code          = "c"
-    vpc               = "none"
-  }
-
-  budget_alert_pubsub_topic   = var.project_budget.org_kms_alert_pubsub_topic
-  budget_alert_spent_percents = var.project_budget.org_kms_alert_spent_percents
-  budget_amount               = var.project_budget.org_kms_budget_amount
-  budget_alert_spend_basis    = var.project_budget.org_kms_budget_alert_spend_basis
-}
-
-/******************************************
   Project for Org-wide Secrets
 *****************************************/
 
