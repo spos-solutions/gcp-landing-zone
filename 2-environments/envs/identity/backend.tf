@@ -17,6 +17,6 @@
 terraform {
   backend "gcs" {
     bucket = "bkt-spos-prj-b-seed-tfstate"
-    prefix = "terraform/environments/identity"
+    prefix = "terraform/v2/environments/identity"
   }
 }

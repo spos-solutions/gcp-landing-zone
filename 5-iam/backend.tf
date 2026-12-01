@@ -17,6 +17,6 @@
 terraform {
   backend "gcs" {
     bucket = "bkt-spos-prj-b-seed-tfstate"
-    prefix = "terraform/iam/state"
+    prefix = "terraform/v2/iam/state"
   }
 }

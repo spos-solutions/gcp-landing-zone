@@ -17,6 +17,6 @@
 terraform {
   backend "gcs" {
     bucket = "bkt-spos-prj-b-seed-tfstate"
-    prefix = "terraform/projects/aydam_ai/shared"
+    prefix = "terraform/v2/projects/aydam_ai/shared"
   }
 }

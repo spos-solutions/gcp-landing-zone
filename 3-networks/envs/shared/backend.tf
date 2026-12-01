@@ -17,6 +17,6 @@
 terraform {
   backend "gcs" {
     bucket = "bkt-spos-prj-b-seed-tfstate"
-    prefix = "terraform/networks/envs/shared"
+    prefix = "terraform/v2/networks/envs/shared"
   }
 }
