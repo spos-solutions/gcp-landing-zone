@@ -16,6 +16,10 @@ on:
       - 'policy-library/**'
       - '.github/workflows/3-networks.yaml'
 
+concurrency:
+  group: terraform-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
   pull-requests: write
@@ -28,6 +32,8 @@ env:
 jobs:
   shared:
     name: 'Shared (DNS/Interconnect)'
+    if: vars.TF_STATE_READY == 'true'
+    timeout-minutes: 60
     runs-on: ubuntu-latest
     environment: ${{ github.event_name == 'push' && 'production' || null }}
     steps:
@@ -51,6 +57,10 @@ jobs:
         working-directory: 3-networks/envs/shared
         run: terraform init
 
+      - name: Terraform Format Check
+        working-directory: 3-networks/envs/shared
+        run: terraform fmt -check -recursive
+
       - name: Terraform Validate
         working-directory: 3-networks/envs/shared
         run: terraform validate
@@ -59,11 +69,12 @@ jobs:
         id: plan
         working-directory: 3-networks/envs/shared
         run: |
-          terraform plan -input=false -out=tfplan
+          terraform plan -input=false -lock-timeout=10m -out=tfplan
           terraform show -no-color tfplan > plan_output.txt
         continue-on-error: ${{ github.event_name == 'pull_request' }}
 
       - name: OPA Policy Validation
+        if: steps.plan.outcome == 'success'
         uses: ./.github/actions/opa-validate
         with:
           terraform-plan-file: 'tfplan'
@@ -109,4 +120,4 @@ jobs:
       - name: Terraform Apply
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         working-directory: 3-networks/envs/shared
-        run: terraform apply -auto-approve -input=false tfplan
+        run: terraform apply -auto-approve -input=false -lock-timeout=10m tfplan
