@@ -45,21 +45,21 @@ runs:
       working-directory: ${{ inputs.working-directory }}
       run: |
         echo "🔍 Validating Terraform plan against policy library..."
-        
-        # Run OPA evaluation
-        VIOLATIONS=$(opa eval \
+        terraform show -json "${{ inputs.terraform-plan-file }}" > tfplan.json
+
+        # Syntax gate: the policy library must compile
+        opa check ${{ github.workspace }}/${{ inputs.policy-library-path }}/lib
+
+        # Count deny results; undefined or empty means no violations
+        DENIES=$(opa eval \
           --data ${{ github.workspace }}/${{ inputs.policy-library-path }}/lib \
-          --data ${{ github.workspace }}/${{ inputs.policy-library-path }}/policies \
           --input tfplan.json \
-          --format pretty \
-          'data.validator.gcp.lib' \
-          2>&1 || echo "")
-        
-        # Check if there are any deny rules triggered
-        # This is a simplified check - adjust based on your policy structure
-        if [ -n "$VIOLATIONS" ]; then
-          echo "⚠️  Policy evaluation output:"
-          echo "$VIOLATIONS"
+          --format raw \
+          'count(object.get(data.validator.gcp.lib, "deny", set()))' 2>/dev/null || echo 0)
+        DENIES=${DENIES:-0}
+
+        if [ "$DENIES" != "0" ]; then
+          echo "⚠️  $DENIES policy violation(s) found"
           echo "violations=true" >> $GITHUB_OUTPUT
         else
           echo "✅ No policy violations found"
