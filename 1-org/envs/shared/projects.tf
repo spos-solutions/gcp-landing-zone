@@ -241,13 +241,6 @@ module "base_network_hub" {
   # budget_alert_spend_basis    = var.project_budget.base_net_hub_budget_alert_spend_basis
 }
 
-resource "google_project_iam_member" "network_sa_base" {
-  for_each = toset(var.enable_hub_and_spoke ? local.hub_and_spoke_roles : [])
-
-  project = module.base_network_hub[0].project_id
-  role    = each.key
-  member  = "serviceAccount:${local.networks_step_terraform_service_account_email}"
-}
 
 /******************************************
   Project for Restricted Network Hub
