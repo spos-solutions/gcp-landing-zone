@@ -54,10 +54,6 @@ module "org_audit_logs" {
     env_code          = "c"
     vpc               = "none"
   }
-  budget_alert_pubsub_topic   = var.project_budget.org_audit_logs_alert_pubsub_topic
-  budget_alert_spent_percents = var.project_budget.org_audit_logs_alert_spent_percents
-  budget_amount               = var.project_budget.org_audit_logs_budget_amount
-  budget_alert_spend_basis    = var.project_budget.org_audit_logs_budget_alert_spend_basis
 }
 
 module "org_billing_logs" {
@@ -82,10 +78,6 @@ module "org_billing_logs" {
     env_code          = "c"
     vpc               = "none"
   }
-  budget_alert_pubsub_topic   = var.project_budget.org_billing_logs_alert_pubsub_topic
-  budget_alert_spent_percents = var.project_budget.org_billing_logs_alert_spent_percents
-  budget_amount               = var.project_budget.org_billing_logs_budget_amount
-  budget_alert_spend_basis    = var.project_budget.org_billing_logs_budget_alert_spend_basis
 }
 
 /******************************************
@@ -114,10 +106,6 @@ module "org_secrets" {
     env_code          = "c"
     vpc               = "none"
   }
-  budget_alert_pubsub_topic   = var.project_budget.org_secrets_alert_pubsub_topic
-  budget_alert_spent_percents = var.project_budget.org_secrets_alert_spent_percents
-  budget_amount               = var.project_budget.org_secrets_budget_amount
-  budget_alert_spend_basis    = var.project_budget.org_secrets_budget_alert_spend_basis
 }
 
 /******************************************
@@ -174,10 +162,6 @@ module "scc_notifications" {
     env_code          = "c"
     vpc               = "none"
   }
-  budget_alert_pubsub_topic   = var.project_budget.scc_notifications_alert_pubsub_topic
-  budget_alert_spent_percents = var.project_budget.scc_notifications_alert_spent_percents
-  budget_amount               = var.project_budget.scc_notifications_budget_amount
-  budget_alert_spend_basis    = var.project_budget.scc_notifications_budget_alert_spend_basis
 }
 
 /******************************************
@@ -214,10 +198,6 @@ module "dns_hub" {
     env_code          = "net"
     vpc               = "none"
   }
-  budget_alert_pubsub_topic   = var.project_budget.dns_hub_alert_pubsub_topic
-  budget_alert_spent_percents = var.project_budget.dns_hub_alert_spent_percents
-  budget_amount               = var.project_budget.dns_hub_budget_amount
-  budget_alert_spend_basis    = var.project_budget.dns_hub_budget_alert_spend_basis
 }
 
 /******************************************

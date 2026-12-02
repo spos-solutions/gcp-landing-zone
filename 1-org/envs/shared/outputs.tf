@@ -24,15 +24,7 @@ output "scc_notification_name" {
   description = "Name of SCC Notification"
 }
 
-output "parent_resource_id" {
-  value       = local.parent_resource_id
-  description = "The parent resource id"
-}
 
-output "parent_resource_type" {
-  value       = local.parent_resource_type
-  description = "The parent resource type"
-}
 
 output "common_folder_name" {
   value       = google_folder.common.name
@@ -86,15 +78,7 @@ output "domains_to_allow" {
 
 
 
-output "logs_export_storage_bucket_name" {
-  value       = module.logs_export.storage_destination_name
-  description = "The storage bucket for destination of log exports"
-}
 
-output "billing_sink_names" {
-  value       = module.logs_export.billing_sink_names
-  description = "The name of the sinks under billing account level."
-}
 
 
 
