@@ -84,7 +84,7 @@ module "org_policies_restrict_protocol_fowarding" {
   constraint        = "constraints/compute.restrictProtocolForwardingCreationForTypes"
   policy_for        = local.policy_for
   policy_type       = "list"
-  # enforce           = "true"
+  enforce           = "true"
   allow             = var.list_restrict_protocol_forwarding
   allow_list_length = length(var.list_restrict_protocol_forwarding)
   exclude_folders   = []
@@ -121,6 +121,7 @@ module "org_policies_restricted_loadbalancer_types" {
   policy_for        = local.policy_for
   policy_type       = "list"
   constraint        = "constraints/compute.restrictLoadBalancerCreationForTypes"
+  enforce           = "true"
   exclude_folders   = []
   allow             = var.list_allowed_load_balancer
   allow_list_length = length(var.list_allowed_load_balancer)
