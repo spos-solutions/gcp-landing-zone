@@ -116,8 +116,8 @@ module "seed_bootstrap" {
   billing_account = var.billing_account
   # No groups in standalone org, use service account
   org_project_creators = local.step_terraform_sa
-  group_org_admins      = "serviceAccount:sa-terraform-bootstrap@prj-b-seed-spos.iam.gserviceaccount.com"
-  group_billing_admins  = "serviceAccount:sa-terraform-bootstrap@prj-b-seed-spos.iam.gserviceaccount.com"
+  group_org_admins      = "gcp-organization-admins@spossolutions.com"
+  group_billing_admins  = "gcp-billing-admins@spossolutions.com"
   default_region                 = var.default_region
   sa_enable_impersonation        = true
   create_terraform_sa            = false
