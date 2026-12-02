@@ -14,16 +14,6 @@
  * limitations under the License.
  */
 
-module "kms" {
-  source  = "terraform-google-modules/kms/google"
-  version = "~> 2.1"
-
-  project_id      = module.scc_notifications.project_id
-  keyring         = "krg-cai-monitoring"
-  location        = local.default_region
-  keys            = ["key-cai-monitoring"]
-  prevent_destroy = !var.cai_monitoring_kms_force_destroy
-}
 
 /*
 module "cai_monitoring" {

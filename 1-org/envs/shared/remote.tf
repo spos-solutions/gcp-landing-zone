@@ -22,7 +22,7 @@ locals {
   org_id                                        = "216834419690"
   parent_folder                                 = ""
   parent                                        = "organizations/216834419690"
-  billing_account                               = "019DD7-306728-586587"
+  billing_account                               = "01394E-F95D70-21B5B2"
   default_region                                = "northamerica-northeast1"
   project_prefix                                = "prj-spos"
   folder_prefix                                 = "fldr"
