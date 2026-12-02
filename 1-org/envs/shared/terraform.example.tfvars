@@ -37,5 +37,5 @@ create_access_context_manager_access_policy = false
 // consider using below create_unique_tag_key var because as Tag Keys are
 // unique organization-wide it will add a random suffix at each tag key
 
-create_unique_tag_key = true
+create_unique_tag_key          = true
 create_unique_scc_notification = true

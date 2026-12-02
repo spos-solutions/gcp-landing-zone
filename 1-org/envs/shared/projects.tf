@@ -22,9 +22,9 @@ locals {
     "roles/resourcemanager.projectIamAdmin",
     "roles/iam.serviceAccountUser",
   ]
-  environments = merge ({},
-    try(local.management_enabled,false) ? { "management" : "m" } : {},
-    try(local.identity_enabled, false)  ? { "identity" : "i" } : {}
+  environments = merge({},
+    try(local.management_enabled, false) ? { "management" : "m" } : {},
+    try(local.identity_enabled, false) ? { "identity" : "i" } : {}
   )
 }
 
@@ -36,13 +36,13 @@ module "org_audit_logs" {
   source  = "terraform-google-modules/project-factory/google"
   version = "~> 14.0"
 
-  name                     = "${local.project_prefix}-c-logging"
-  project_id               = "${local.project_prefix}-c-logging"
-  default_service_account  = "deprivilege"
-  org_id                   = local.org_id
-  billing_account          = local.secondary_billing_account
-  folder_id                = google_folder.common.id
-  activate_apis            = ["logging.googleapis.com", "bigquery.googleapis.com", "billingbudgets.googleapis.com"]
+  name                    = "${local.project_prefix}-c-logging"
+  project_id              = "${local.project_prefix}-c-logging"
+  default_service_account = "deprivilege"
+  org_id                  = local.org_id
+  billing_account         = local.secondary_billing_account
+  folder_id               = google_folder.common.id
+  activate_apis           = ["logging.googleapis.com", "bigquery.googleapis.com", "billingbudgets.googleapis.com"]
 
   labels = {
     environment       = "common"
@@ -60,13 +60,13 @@ module "org_billing_logs" {
   source  = "terraform-google-modules/project-factory/google"
   version = "~> 14.0"
 
-  name                     = "${local.project_prefix}-c-billing-logs"
-  project_id               = "${local.project_prefix}-c-billing-logs"
-  default_service_account  = "deprivilege"
-  org_id                   = local.org_id
-  billing_account          = local.secondary_billing_account
-  folder_id                = google_folder.common.id
-  activate_apis            = ["logging.googleapis.com", "bigquery.googleapis.com", "billingbudgets.googleapis.com"]
+  name                    = "${local.project_prefix}-c-billing-logs"
+  project_id              = "${local.project_prefix}-c-billing-logs"
+  default_service_account = "deprivilege"
+  org_id                  = local.org_id
+  billing_account         = local.secondary_billing_account
+  folder_id               = google_folder.common.id
+  activate_apis           = ["logging.googleapis.com", "bigquery.googleapis.com", "billingbudgets.googleapis.com"]
 
   labels = {
     environment       = "common"
@@ -88,13 +88,13 @@ module "org_secrets" {
   source  = "terraform-google-modules/project-factory/google"
   version = "~> 14.0"
 
-  name                     = "${local.project_prefix}-c-secrets"
-  project_id               = "${local.project_prefix}-c-secrets"
-  default_service_account  = "deprivilege"
-  org_id                   = local.org_id
-  billing_account          = local.secondary_billing_account
-  folder_id                = google_folder.common.id
-  activate_apis            = ["logging.googleapis.com", "secretmanager.googleapis.com", "billingbudgets.googleapis.com"]
+  name                    = "${local.project_prefix}-c-secrets"
+  project_id              = "${local.project_prefix}-c-secrets"
+  default_service_account = "deprivilege"
+  org_id                  = local.org_id
+  billing_account         = local.secondary_billing_account
+  folder_id               = google_folder.common.id
+  activate_apis           = ["logging.googleapis.com", "secretmanager.googleapis.com", "billingbudgets.googleapis.com"]
 
   labels = {
     environment       = "common"
@@ -116,13 +116,13 @@ module "interconnect" {
   source  = "terraform-google-modules/project-factory/google"
   version = "~> 14.0"
 
-  name                     = "${local.project_prefix}-net-interconnect"
-  project_id               = "${local.project_prefix}-net-interconnect"
-  default_service_account  = "deprivilege"
-  org_id                   = local.org_id
-  billing_account          = null
-  folder_id                = google_folder.network.id
-  activate_apis            = []
+  name                    = "${local.project_prefix}-net-interconnect"
+  project_id              = "${local.project_prefix}-net-interconnect"
+  default_service_account = "deprivilege"
+  org_id                  = local.org_id
+  billing_account         = null
+  folder_id               = google_folder.network.id
+  activate_apis           = []
 
   labels = {
     environment       = "network"
@@ -144,13 +144,13 @@ module "scc_notifications" {
   source  = "terraform-google-modules/project-factory/google"
   version = "~> 14.0"
 
-  name                     = "${local.project_prefix}-c-scc"
-  project_id               = "${local.project_prefix}-c-scc"
-  default_service_account  = "keep"
-  org_id                   = local.org_id
-  billing_account          = local.secondary_billing_account
-  folder_id                = google_folder.common.id
-  activate_apis            = ["logging.googleapis.com", "pubsub.googleapis.com", "securitycenter.googleapis.com", "billingbudgets.googleapis.com", "cloudkms.googleapis.com"]
+  name                    = "${local.project_prefix}-c-scc"
+  project_id              = "${local.project_prefix}-c-scc"
+  default_service_account = "keep"
+  org_id                  = local.org_id
+  billing_account         = local.secondary_billing_account
+  folder_id               = google_folder.common.id
+  activate_apis           = ["logging.googleapis.com", "pubsub.googleapis.com", "securitycenter.googleapis.com", "billingbudgets.googleapis.com", "cloudkms.googleapis.com"]
 
   labels = {
     environment       = "common"
@@ -172,12 +172,12 @@ module "dns_hub" {
   source  = "terraform-google-modules/project-factory/google"
   version = "~> 14.0"
 
-  name                     = "${local.project_prefix}-net-dns"
-  project_id               = "${local.project_prefix}-net-dns"
-  default_service_account  = "deprivilege"
-  org_id                   = local.org_id
-  billing_account          = local.billing_account
-  folder_id                = google_folder.network.id
+  name                    = "${local.project_prefix}-net-dns"
+  project_id              = "${local.project_prefix}-net-dns"
+  default_service_account = "deprivilege"
+  org_id                  = local.org_id
+  billing_account         = local.billing_account
+  folder_id               = google_folder.network.id
 
   activate_apis = [
     "compute.googleapis.com",
@@ -209,12 +209,12 @@ module "base_network_hub" {
   version = "~> 14.0"
   count   = var.enable_hub_and_spoke ? 1 : 0
 
-  name                     = "${local.project_prefix}-net-hub-base"
-  project_id               = "${local.project_prefix}-net-hub-base"
-  default_service_account  = "deprivilege"
-  org_id                   = local.org_id
-  billing_account          = null # local.billing_account
-  folder_id                = google_folder.network.id
+  name                    = "${local.project_prefix}-net-hub-base"
+  project_id              = "${local.project_prefix}-net-hub-base"
+  default_service_account = "deprivilege"
+  org_id                  = local.org_id
+  billing_account         = null # local.billing_account
+  folder_id               = google_folder.network.id
 
   activate_apis = []
   #   "compute.googleapis.com",
@@ -291,10 +291,10 @@ module "base_restricted_environment_network" {
   source   = "../../modules/network"
   for_each = local.environments
 
-  org_id          = local.org_id
-  billing_account = local.billing_account
-  project_prefix  = local.project_prefix
-  folder_id       = google_folder.network.id
+  org_id             = local.org_id
+  billing_account    = local.billing_account
+  project_prefix     = local.project_prefix
+  folder_id          = google_folder.network.id
   restricted_enabled = local.restricted_enabled
 
   env      = each.key

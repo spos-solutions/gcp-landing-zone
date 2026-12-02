@@ -16,7 +16,7 @@
 
 locals {
   iam_config = yamldecode(file("${path.module}/iam_config.yaml"))
-  
+
   # Flatten standard org roles
   org_roles_flat = flatten([
     for role_entry in try(local.iam_config.org_roles, []) : [

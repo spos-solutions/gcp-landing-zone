@@ -172,13 +172,13 @@ resource "google_project_iam_member" "project_scc_default_service_account" {
 ***********/
 
 resource "google_project_iam_member" "project_scc_default_service_account" {
- for_each = toset([
+  for_each = toset([
     "roles/storage.objectViewer",
     "roles/logging.logWriter",
     "roles/artifactregistry.writer",
     "roles/cloudfunctions.serviceAgent"
   ])
-  role = each.key
+  role    = each.key
   project = module.scc_notifications.project_id
-  member = "serviceAccount:${module.scc_notifications.project_number}-compute@developer.gserviceaccount.com"
+  member  = "serviceAccount:${module.scc_notifications.project_number}-compute@developer.gserviceaccount.com"
 }

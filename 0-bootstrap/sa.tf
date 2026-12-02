@@ -31,7 +31,7 @@ locals {
     "roles/browser", // Required for gcloud beta terraform vet to be able to read the ancestry of folders
   ]
 
-  granular_sa_org_level_roles = {} # IAM bindings removed: not present in GCP; re-add when needed
+  granular_sa_org_level_roles    = {} # IAM bindings removed: not present in GCP; re-add when needed
   granular_sa_parent_level_roles = {} # IAM bindings removed: not present in GCP; re-add when needed
 
   // Roles required to manage resources in the Seed project

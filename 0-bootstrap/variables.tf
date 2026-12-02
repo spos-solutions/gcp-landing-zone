@@ -395,7 +395,7 @@ variable "setup_github_secrets" {
 
 variable "nictype" {
   type    = string
-  default = ""  # set to GVNIC to enable Fortinet
+  default = "" # set to GVNIC to enable Fortinet
 }
 
 variable "image" {

@@ -1,7 +1,7 @@
 
 variable "env" {
-    description = "environment"
-    type = string
+  description = "environment"
+  type        = string
 }
 
 //variable "bu_config" {
@@ -10,20 +10,20 @@ variable "env" {
 //
 //}
 variable "business_code" {
-    description = "business_code"
-    type = string
+  description = "business_code"
+  type        = string
 
 }
 
 variable "business_unit" {
-    description = "business_unit"
-    type = string
+  description = "business_unit"
+  type        = string
 }
 
 
 variable "folder_prefix" {
-    description = "folder_prefix"
-    type = string
+  description = "folder_prefix"
+  type        = string
 }
 
 variable "remote_state_bucket" {
