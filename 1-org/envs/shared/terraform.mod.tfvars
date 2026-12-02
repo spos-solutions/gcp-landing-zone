@@ -15,9 +15,9 @@
  */
 
 # Must include the domain of the organization you are deploying the foundation.
-domains_to_allow = ["DOMAIN"]
+domains_to_allow = ["spossolutions.com"]
 
-essential_contacts_domains_to_allow = ["@DOMAIN"]
+essential_contacts_domains_to_allow = ["@spossolutions.com"]
 
 scc_notification_name = "scc-notify"
 
@@ -37,7 +37,7 @@ create_unique_tag_key          = true
 create_unique_scc_notification = true
 
 //->New entries
-list_allowed_policy_member_domains = ["C046rk2lj"]
+list_allowed_policy_member_domains = ["C0441l2kp"]
 log_export_storage_location        = "northamerica-northeast1"
 billing_export_dataset_location    = "northamerica-northeast1"
 list_restrict_protocol_forwarding  = []

@@ -29,6 +29,7 @@ env:
   STAGE: '1-org'
   STAGE_DIR: '1-org/envs/shared'
   TF_VERSION: '1.17.1'
+  TF_VAR_remote_state_bucket: 'bkt-spos-prj-b-seed-tfstate'
 
 jobs:
   terraform:
@@ -71,7 +72,7 @@ jobs:
         id: plan
         working-directory: ${{ env.STAGE_DIR }}
         run: |
-          terraform plan -input=false -lock-timeout=10m -out=tfplan
+          terraform plan -input=false -lock-timeout=10m -var-file=terraform.mod.tfvars -out=tfplan
           terraform show -no-color tfplan > plan_output.txt
         continue-on-error: ${{ github.event_name == 'pull_request' }}
 
