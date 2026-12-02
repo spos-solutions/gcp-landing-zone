@@ -15,9 +15,9 @@
  */
 
 # Must include the domain of the organization you are deploying the foundation.
-domains_to_allow = ["DOMAIN"]
+domains_to_allow = ["spossolutions.com"]
 
-essential_contacts_domains_to_allow = ["@DOMAIN"]
+essential_contacts_domains_to_allow = ["@spossolutions.com"]
 
 scc_notification_name = "scc-notify"
 
@@ -33,15 +33,15 @@ create_access_context_manager_access_policy = false
 // consider using below create_unique_tag_key var because as Tag Keys are
 // unique organization-wide it will add a random suffix at each tag key
 
-create_unique_tag_key = true
+create_unique_tag_key          = true
 create_unique_scc_notification = true
 
 //->New entries
-list_allowed_policy_member_domains = ["C046rk2lj"]
-log_export_storage_location = "northamerica-northeast2"
-billing_export_dataset_location = "northamerica-northeast2"
-list_restrict_protocol_forwarding = ["INTERNAL", "EXTERNAL"]
-allowed_gcp_resource_locations = ["in:canada-locations", "global"]
-// allowed_gcp_resource_locations = ["in:canada-locations", "global", "asia", "eu", "us"]
-list_trusted_image_projects = ["projects/debian-cloud", "projects/cos-cloud", "projects/fortigcp-project-001"]                                                   # "project/seed-project-id" value is appended here from pipeline shell script
-list_allowed_load_balancer = ["EXTERNAL_HTTP_HTTPS", "INTERNAL_TCP_UDP","EXTERNAL_NETWORK_TCP_UDP"]
+list_allowed_policy_member_domains = ["C0441l2kp"]
+log_export_storage_location        = "northamerica-northeast1"
+billing_export_dataset_location    = "northamerica-northeast1"
+list_restrict_protocol_forwarding  = []
+allowed_gcp_resource_locations     = ["in:northamerica-northeast1-locations", "in:northamerica-northeast2-locations", "global"]
+// allowed_gcp_resource_locations = ["in:northamerica-northeast1-locations", "in:northamerica-northeast2-locations", "global"]
+list_trusted_image_projects = ["projects/debian-cloud", "projects/cos-cloud"] # "project/seed-project-id" value is appended here from pipeline shell script
+list_allowed_load_balancer  = []

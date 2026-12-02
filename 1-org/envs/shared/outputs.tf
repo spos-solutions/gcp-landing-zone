@@ -24,15 +24,7 @@ output "scc_notification_name" {
   description = "Name of SCC Notification"
 }
 
-output "parent_resource_id" {
-  value       = local.parent_resource_id
-  description = "The parent resource id"
-}
 
-output "parent_resource_type" {
-  value       = local.parent_resource_type
-  description = "The parent resource type"
-}
 
 output "common_folder_name" {
   value       = google_folder.common.name
@@ -59,10 +51,6 @@ output "org_secrets_project_id" {
   description = "The org secrets project ID"
 }
 
-output "org_kms_project_id" {
-  value       = module.org_kms.project_id
-  description = "The org Cloud Key Management Service (KMS) project ID"
-}
 
 
 
@@ -90,15 +78,7 @@ output "domains_to_allow" {
 
 
 
-output "logs_export_storage_bucket_name" {
-  value       = module.logs_export.storage_destination_name
-  description = "The storage bucket for destination of log exports"
-}
 
-output "billing_sink_names" {
-  value       = module.logs_export.billing_sink_names
-  description = "The name of the sinks under billing account level."
-}
 
 
 
@@ -157,10 +137,10 @@ output "tags" {
 output "shared_vpc_projects" {
   value = { for k, v in module.base_restricted_environment_network : k =>
     {
-      base_shared_vpc_project_id             = v.base_shared_vpc_project_id
-      base_shared_vpc_project_number         = v.base_shared_vpc_project_number
-      restricted_shared_vpc_project_id       = v.restricted_shared_vpc_project_id
-      restricted_shared_vpc_project_number   = v.restricted_shared_vpc_project_number
+      base_shared_vpc_project_id           = v.base_shared_vpc_project_id
+      base_shared_vpc_project_number       = v.base_shared_vpc_project_number
+      restricted_shared_vpc_project_id     = v.restricted_shared_vpc_project_id
+      restricted_shared_vpc_project_number = v.restricted_shared_vpc_project_number
     }
   }
   description = "Project IDs and numbers for base and restricted shared VPCs."

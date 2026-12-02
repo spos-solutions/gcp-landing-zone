@@ -4,12 +4,12 @@ output "folder_id" {
 }
 
 output "business_code" {
-    description = "business_code"
-    value = var.business_code
+  description = "business_code"
+  value       = var.business_code
 
 }
 
 output "business_unit" {
-    description = "business_unit"
-    value = var.business_unit
+  description = "business_unit"
+  value       = var.business_unit
 }

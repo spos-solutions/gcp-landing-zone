@@ -36,7 +36,7 @@ resource "google_pubsub_topic" "scc_notification_topic" {
   message_storage_policy {
     allowed_persistence_regions = [
       "northamerica-northeast1",
-      "northamerica-northeast2",
+      "northamerica-northeast1",
     ]
     # enforce_in_transit = true
   }

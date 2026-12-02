@@ -42,7 +42,7 @@ locals {
     "PROJECT_ID" : google_project.gh_cicd.project_id,
     "WIF_PROVIDER_NAME" : module.gh_oidc.provider_name,
     "TF_BACKEND" : module.seed_bootstrap.gcs_bucket_tfstate,
-    "TF_VAR_gh_token": var.gh_token,
+    "TF_VAR_gh_token" : var.gh_token,
   }
 
   secrets_list = flatten([
@@ -138,13 +138,13 @@ resource "time_sleep" "wait_for_iam_api" {
 }
 
 module "gh_oidc" {
-  source = "terraform-google-modules/github-actions-runners/google//modules/gh-oidc"
+  source  = "terraform-google-modules/github-actions-runners/google//modules/gh-oidc"
   version = "~> 3.1"
 
-  project_id  = google_project.gh_cicd.project_id
-  pool_id     = "foundation-pool"
-  provider_id = "foundation-gh-provider"
-  sa_mapping  = local.sa_mapping
+  project_id          = google_project.gh_cicd.project_id
+  pool_id             = "foundation-pool"
+  provider_id         = "foundation-gh-provider"
+  sa_mapping          = local.sa_mapping
   attribute_condition = "attribute.repository.startsWith(\"spos-solutions/\")"
 
   depends_on = [time_sleep.wait_for_iam_api]

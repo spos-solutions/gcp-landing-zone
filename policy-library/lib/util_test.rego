@@ -17,35 +17,35 @@
 package validator.gcp.lib
 
 # has_field tests
-test_has_field_exists {
+test_has_field_exists if {
 	obj := {"a": "b"}
 	true == has_field(obj, "a")
 }
 
 # False is a tricky special case, as false responses would create an undefined document unless
 # they are explicitly tested for
-test_has_field_false {
+test_has_field_false if {
 	obj := {"a": false}
 	true == has_field(obj, "a")
 }
 
-test_has_field_no_field {
+test_has_field_no_field if {
 	obj := {}
 	false == has_field(obj, "a")
 }
 
 # get_default_tests
-test_get_default_exists {
+test_get_default_exists if {
 	obj := {"a": "b"}
 	"b" == get_default(obj, "a", "q")
 }
 
-test_get_default_not_exists {
+test_get_default_not_exists if {
 	obj := {}
 	"q" == get_default(obj, "a", "q")
 }
 
-test_get_default_has_false {
+test_get_default_has_false if {
 	obj := {"a": false}
 	false == get_default(obj, "a", "b")
 }

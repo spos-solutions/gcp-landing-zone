@@ -29,7 +29,3 @@ output "env_secrets_project_id" {
   value       = one(module.env).env_secrets_project_id
 }
 
-output "env_kms_project_id" {
-  description = "Project for environment Cloud Key Management Service (KMS)."
-  value       = one(module.env).env_kms_project_id
-}

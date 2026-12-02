@@ -107,17 +107,17 @@ module "seed_bootstrap" {
   source  = "terraform-google-modules/bootstrap/google"
   version = "~> 7.0"
 
-  org_id          = var.org_id
-  folder_id       = google_folder.bootstrap.id
-  project_id      = "${var.project_prefix}-b-seed-spos"  # Fixed project ID without random suffix
-  random_suffix   = false
+  org_id            = var.org_id
+  folder_id         = google_folder.bootstrap.id
+  project_id        = "${var.project_prefix}-b-seed-spos" # Fixed project ID without random suffix
+  random_suffix     = false
   state_bucket_name = "${var.bucket_prefix}-${var.project_prefix}-b-seed-tfstate"
-  force_destroy   = var.bucket_force_destroy
-  billing_account = var.billing_account
+  force_destroy     = var.bucket_force_destroy
+  billing_account   = var.billing_account
   # No groups in standalone org, use service account
-  org_project_creators = local.step_terraform_sa
-  group_org_admins      = "serviceAccount:sa-terraform-bootstrap@prj-b-seed-spos.iam.gserviceaccount.com"
-  group_billing_admins  = "serviceAccount:sa-terraform-bootstrap@prj-b-seed-spos.iam.gserviceaccount.com"
+  org_project_creators           = local.step_terraform_sa
+  group_org_admins               = "gcp-organization-admins@spossolutions.com"
+  group_billing_admins           = "gcp-billing-admins@spossolutions.com"
   default_region                 = var.default_region
   sa_enable_impersonation        = true
   create_terraform_sa            = false

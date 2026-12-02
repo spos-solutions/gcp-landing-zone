@@ -69,7 +69,7 @@ data "terraform_remote_state" "bootstrap" {
 
   config = {
     bucket = var.remote_state_bucket
-    prefix = "terraform/bootstrap/state"
+    prefix = "terraform/v2/bootstrap/state"
   }
 }
 
@@ -78,7 +78,7 @@ data "terraform_remote_state" "network_env" {
 
   config = {
     bucket = var.remote_state_bucket
-    prefix = "terraform/networks/${var.env}"
+    prefix = "terraform/v2/networks/${var.env}"
   }
 }
 
@@ -87,6 +87,6 @@ data "terraform_remote_state" "environments_env" {
 
   config = {
     bucket = var.remote_state_bucket
-    prefix = "terraform/environments/${var.env}"
+    prefix = "terraform/v2/environments/${var.env}"
   }
 }

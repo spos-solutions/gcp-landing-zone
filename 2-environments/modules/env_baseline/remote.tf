@@ -29,7 +29,7 @@ data "terraform_remote_state" "bootstrap" {
 
   config = {
     bucket = var.remote_state_bucket
-    prefix = "terraform/bootstrap/state"
+    prefix = "terraform/v2/bootstrap/state"
   }
 }
 
@@ -38,6 +38,6 @@ data "terraform_remote_state" "org" {
 
   config = {
     bucket = var.remote_state_bucket
-    prefix = "terraform/org/state"
+    prefix = "terraform/v2/org/state"
   }
 }

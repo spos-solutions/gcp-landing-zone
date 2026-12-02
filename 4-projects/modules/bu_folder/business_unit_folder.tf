@@ -15,8 +15,8 @@
  */
 
 locals {
-//  env_business_unit_folder_name = "${var.folder_prefix}-${var.env}-${var.business_code}"
-  env_folder_name               = data.terraform_remote_state.environments_env.outputs.env_folder
+  //  env_business_unit_folder_name = "${var.folder_prefix}-${var.env}-${var.business_code}"
+  env_folder_name = data.terraform_remote_state.environments_env.outputs.env_folder
 }
 
 data "terraform_remote_state" "environments_env" {
@@ -24,7 +24,7 @@ data "terraform_remote_state" "environments_env" {
 
   config = {
     bucket = var.remote_state_bucket
-    prefix = "terraform/environments/${var.env}"
+    prefix = "terraform/v2/environments/${var.env}"
   }
 }
 

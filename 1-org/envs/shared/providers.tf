@@ -18,13 +18,13 @@
   Provider request timeout configuration
  *****************************************/
 provider "google" {
-  request_timeout = "5m"
+  request_timeout       = "5m"
   billing_project       = "prj-b-seed-spos"
   user_project_override = true
 }
 
 provider "google-beta" {
-  request_timeout = "5m"
+  request_timeout       = "5m"
   billing_project       = "prj-b-seed-spos"
   user_project_override = true
 }

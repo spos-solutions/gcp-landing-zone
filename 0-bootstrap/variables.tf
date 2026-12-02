@@ -27,7 +27,7 @@ variable "billing_account" {
 variable "default_region" {
   description = "Default region to create resources where applicable."
   type        = string
-  default     = "us-central1"
+  default     = "northamerica-northeast1"
 }
 
 variable "parent_folder" {
@@ -57,7 +57,7 @@ variable "folder_prefix" {
 variable "bucket_prefix" {
   description = "Name prefix to use for state bucket created."
   type        = string
-  default     = "bkt"
+  default     = "bkt-spos"
 }
 
 variable "bucket_force_destroy" {
@@ -395,7 +395,7 @@ variable "setup_github_secrets" {
 
 variable "nictype" {
   type    = string
-  default = ""  # set to GVNIC to enable Fortinet
+  default = "" # set to GVNIC to enable Fortinet
 }
 
 variable "image" {

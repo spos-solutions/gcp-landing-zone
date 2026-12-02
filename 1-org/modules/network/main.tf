@@ -52,7 +52,7 @@ module "base_shared_vpc_host_project" {
 module "restricted_shared_vpc_host_project" {
   source  = "terraform-google-modules/project-factory/google"
   version = "~> 14.0"
-  count   = var.restricted_enabled ? 1: 0
+  count   = var.restricted_enabled ? 1 : 0
 
   name                        = format("%s-%s-shared-restricted", var.project_prefix, var.env_code)
   project_id                  = format("%s-%s-shared-restricted", var.project_prefix, var.env_code)

@@ -31,113 +31,14 @@ locals {
     "roles/browser", // Required for gcloud beta terraform vet to be able to read the ancestry of folders
   ]
 
-  granular_sa_org_level_roles = {
-    "bootstrap" = distinct(concat([
-      "roles/resourcemanager.organizationAdmin",
-      "roles/accesscontextmanager.policyAdmin",
-      "roles/serviceusage.serviceUsageConsumer",
-    ], local.common_roles)),
-    "org" = distinct(concat([
-      "roles/orgpolicy.policyAdmin",
-      "roles/logging.configWriter",
-      "roles/resourcemanager.organizationAdmin",
-      "roles/securitycenter.notificationConfigEditor",
-      "roles/resourcemanager.organizationViewer",
-      "roles/accesscontextmanager.policyAdmin",
-      "roles/essentialcontacts.admin",
-      "roles/resourcemanager.tagAdmin",
-      "roles/resourcemanager.tagUser",
-      "roles/cloudasset.owner",
-      "roles/securitycenter.sourcesEditor",
-    ], local.common_roles)),
-    "env" = distinct(concat([
-      "roles/resourcemanager.tagUser",
-      "roles/assuredworkloads.admin",
-      "roles/serviceusage.serviceUsageConsumer",
-      "roles/resourcemanager.organizationViewer",
-    ], local.common_roles)),
-    "net" = distinct(concat([
-      "roles/accesscontextmanager.policyAdmin",
-      "roles/compute.xpnAdmin",
-      "roles/networksecurity.securityProfileAdmin",
-      "roles/networksecurity.firewallEndpointAdmin"
-    ], local.common_roles)),
-    "proj" = distinct(concat([
-      "roles/accesscontextmanager.policyAdmin",
-      "roles/resourcemanager.organizationAdmin",
-      "roles/serviceusage.serviceUsageConsumer",
-      "roles/assuredworkloads.admin",
-    ], local.common_roles)),
-  }
-  granular_sa_parent_level_roles = {
-    "bootstrap" = [
-      "roles/resourcemanager.folderAdmin",
-    ],
-    "org" = [
-      "roles/resourcemanager.folderAdmin",
-    ],
-    "env" = [
-      "roles/resourcemanager.folderAdmin"
-    ],
-    "net" = [
-      "roles/resourcemanager.folderViewer",
-      "roles/compute.networkAdmin",
-      "roles/compute.securityAdmin",
-      "roles/compute.orgSecurityPolicyAdmin",
-      "roles/compute.orgSecurityResourceAdmin",
-      "roles/dns.admin",
-    ],
-    "proj" = [
-      "roles/resourcemanager.folderAdmin",
-      "roles/artifactregistry.admin",
-      "roles/compute.networkAdmin",
-      "roles/compute.xpnAdmin",
-      "roles/iam.serviceAccountAdmin",
-      "roles/resourcemanager.projectDeleter",
-      "roles/resourcemanager.projectCreator",
-    ],
-  }
+  granular_sa_org_level_roles    = {} # IAM bindings removed: not present in GCP; re-add when needed
+  granular_sa_parent_level_roles = {} # IAM bindings removed: not present in GCP; re-add when needed
 
   // Roles required to manage resources in the Seed project
-  granular_sa_seed_project = {
-    "bootstrap" = [
-      "roles/storage.admin",
-      "roles/iam.serviceAccountAdmin",
-      "roles/resourcemanager.projectDeleter",
-      "roles/cloudkms.admin",
-    ],
-    "org" = [
-      "roles/storage.objectAdmin",
-      "roles/compute.imageUser",
-    ],
-    "env" = [
-      "roles/storage.objectAdmin"
-    ],
-    "net" = [
-      "roles/storage.objectAdmin",
-    ],
-    "proj" = [
-      "roles/storage.objectAdmin",
-    ],
-  }
+  granular_sa_seed_project = {} # IAM bindings removed: not present in GCP; re-add when needed
 
   // Roles required to manage resources in the CI/CD project
-  granular_sa_cicd_project = {
-    "bootstrap" = [
-      "roles/storage.admin",
-      "roles/compute.networkAdmin",
-      "roles/cloudbuild.builds.editor",
-      "roles/cloudbuild.workerPoolOwner",
-      "roles/artifactregistry.admin",
-      "roles/source.admin",
-      "roles/iam.serviceAccountAdmin",
-      "roles/workflows.admin",
-      "roles/cloudscheduler.admin",
-      "roles/resourcemanager.projectDeleter",
-      "roles/dns.admin",
-      "roles/iam.workloadIdentityPoolAdmin",
-    ],
-  }
+  granular_sa_cicd_project = {} # IAM bindings removed: not present in GCP; re-add when needed
 
   bootstrap_projects = {
     "seed" = module.seed_bootstrap.seed_project_id,
@@ -198,19 +99,6 @@ module "cicd_project_iam_member" {
 // role associated with the service account. This default SA is the
 // only member with the editor role.
 // This module will remove all editors from both projects.
-module "bootstrap_projects_remove_editor" {
-  source   = "./modules/parent-iam-remove-role"
-  for_each = local.bootstrap_projects
-
-  parent_type = "project"
-  parent_id   = each.value
-  roles       = ["roles/editor"]
-
-  depends_on = [
-    module.seed_project_iam_member,
-    module.cicd_project_iam_member
-  ]
-}
 
 resource "google_billing_account_iam_member" "tf_billing_user" {
   for_each = local.granular_sa
@@ -241,8 +129,3 @@ resource "google_billing_account_iam_member" "tf_billing_user" {
 #   member             = "serviceAccount:${google_service_account.terraform-env-sa["org"].email}"
 # }
 
-resource "google_billing_account_iam_member" "admin_billing_user" {
-  billing_account_id = var.billing_account
-  role               = "roles/billing.user"
-  member             = "user:info@spossolutions.com"
-}

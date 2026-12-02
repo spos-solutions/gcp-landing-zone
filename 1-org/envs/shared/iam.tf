@@ -22,26 +22,6 @@ locals {
   enabling_data_logs = var.data_access_logs_enabled ? ["DATA_WRITE", "DATA_READ"] : []
 }
 
-resource "google_organization_iam_audit_config" "org_config" {
-  count   = local.parent_folder == "" ? 1 : 0
-  org_id  = local.org_id
-  service = "allServices"
-
-  ###################################################################################################
-  ### Audit logs can generate costs, to know more about it,
-  ### check the official documentation: https://cloud.google.com/stackdriver/pricing#logging-costs
-  ### To know more about audit logs, you can find more infos
-  ### here https://cloud.google.com/logging/docs/audit/configure-data-access
-  ### To enable DATA_READ and DATA_WRITE audit logs, set `data_access_logs_enabled` to true
-  ### ADMIN_READ logs are enabled by default.
-  ####################################################################################################
-  dynamic "audit_log_config" {
-    for_each = setunion(local.enabling_data_logs, ["ADMIN_READ"])
-    content {
-      log_type = audit_log_config.key
-    }
-  }
-}
 
 resource "google_folder_iam_audit_config" "folder_config" {
   count   = local.parent_folder != "" ? 1 : 0
@@ -182,13 +162,6 @@ resource "google_project_iam_member" "global_secrets_admin" {
   member  = "group:${var.gcp_groups.global_secrets_admin}"
 }
 
-resource "google_project_iam_member" "kms_admin" {
-  count   = var.gcp_groups.kms_admin != null ? 1 : 0
-  project = module.org_kms.project_id
-  role    = "roles/cloudkms.viewer"
-  member  = "group:${var.gcp_groups.kms_admin}"
-}
-
 /*********
 resource "google_project_iam_member" "project_scc_default_service_account" {
   project = module.scc_notifications.project_id
@@ -199,13 +172,13 @@ resource "google_project_iam_member" "project_scc_default_service_account" {
 ***********/
 
 resource "google_project_iam_member" "project_scc_default_service_account" {
- for_each = toset([
+  for_each = toset([
     "roles/storage.objectViewer",
     "roles/logging.logWriter",
     "roles/artifactregistry.writer",
     "roles/cloudfunctions.serviceAgent"
   ])
-  role = each.key
+  role    = each.key
   project = module.scc_notifications.project_id
-  member = "serviceAccount:${module.scc_notifications.project_number}-compute@developer.gserviceaccount.com"
+  member  = "serviceAccount:${module.scc_notifications.project_number}-compute@developer.gserviceaccount.com"
 }

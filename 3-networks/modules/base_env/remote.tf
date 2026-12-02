@@ -15,9 +15,9 @@
  */
 
 locals {
-  restricted_project_id        = data.terraform_remote_state.org.outputs.shared_vpc_projects[var.env].restricted_shared_vpc_project_id
-  restricted_project_number    = data.terraform_remote_state.org.outputs.shared_vpc_projects[var.env].restricted_shared_vpc_project_number
-  base_project_id              = data.terraform_remote_state.org.outputs.shared_vpc_projects[var.env].base_shared_vpc_project_id
+  restricted_project_id     = data.terraform_remote_state.org.outputs.shared_vpc_projects[var.env].restricted_shared_vpc_project_id
+  restricted_project_number = data.terraform_remote_state.org.outputs.shared_vpc_projects[var.env].restricted_shared_vpc_project_number
+  base_project_id           = data.terraform_remote_state.org.outputs.shared_vpc_projects[var.env].base_shared_vpc_project_id
   # interconnect_project_number  = data.terraform_remote_state.org.outputs.interconnect_project_number
   interconnect_project_number  = ""
   dns_hub_project_id           = data.terraform_remote_state.org.outputs.dns_hub_project_id
@@ -31,7 +31,7 @@ data "terraform_remote_state" "bootstrap" {
 
   config = {
     bucket = var.remote_state_bucket
-    prefix = "terraform/bootstrap/state"
+    prefix = "terraform/v2/bootstrap/state"
   }
 }
 
@@ -40,6 +40,6 @@ data "terraform_remote_state" "org" {
 
   config = {
     bucket = var.remote_state_bucket
-    prefix = "terraform/org/state"
+    prefix = "terraform/v2/org/state"
   }
 }
