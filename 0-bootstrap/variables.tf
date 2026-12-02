@@ -57,7 +57,7 @@ variable "folder_prefix" {
 variable "bucket_prefix" {
   description = "Name prefix to use for state bucket created."
   type        = string
-  default     = "bkt"
+  default     = "bkt-spos"
 }
 
 variable "bucket_force_destroy" {
